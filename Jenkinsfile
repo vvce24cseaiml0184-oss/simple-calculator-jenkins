@@ -2,7 +2,7 @@
 pipeline {
     agent any
 
-    // Use tools Name configured in Jenkins
+    // Use tools configured in Jenkins
     tools {
         jdk 'JDK 25'
         maven 'Maven-3.10'
@@ -11,33 +11,33 @@ pipeline {
     environment {
         DOCKER_REPO = 'himanvithavvce/calculator-jenkins'
 
-        // Added Docker installation path
-        PATH+DOCKER = 'C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
+        // Add Docker installation directory to PATH
+        PATH = "C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
         stage('SCM Synchronization') {
             steps {
-                echo '📥 Pulling latest code changes from Git repository...'
+                echo 'Pulling latest code changes from Git repository...'
                 checkout scm
             }
         }
 
         stage('Static Verification') {
             steps {
-                echo '🔍 Checking Maven project layout rules...'
+                echo 'Checking Maven project layout rules...'
                 bat 'mvn validate'
             }
         }
 
         stage('Compilation & Automated Testing') {
             steps {
-                echo '⚙️ Compiling class layers and verifying test logic stability...'
+                echo 'Compiling and running automated tests...'
                 bat 'mvn clean package'
             }
             post {
                 always {
-                    echo '📊 Publishing Unit Test trends to Jenkins Dashboard...'
+                    echo 'Publishing Unit Test results to Jenkins Dashboard...'
                     junit '**/target/surefire-reports/*.xml'
                 }
             }
@@ -74,10 +74,9 @@ pipeline {
                         @echo off
 
                         echo Checking Jenkins credentials...
-
                         echo Docker Username: %DOCKER_USERNAME%
 
-                        echo Testing Docker Hub authentication using PowerShell...
+                        echo Testing Docker Hub authentication...
 
                         powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$env:DOCKER_PASSWORD | docker login --username $env:DOCKER_USERNAME --password-stdin; exit $LASTEXITCODE"
 
