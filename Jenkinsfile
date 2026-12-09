@@ -10,6 +10,9 @@ pipeline {
 
     environment {
         DOCKER_REPO = 'himanvithavvce/calculator-jenkins'
+
+        // Added Docker installation path
+        PATH+DOCKER = 'C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
     }
 
     stages {
@@ -42,6 +45,10 @@ pipeline {
 
         stage('Docker Image Build') {
             steps {
+                echo 'Checking Docker installation...'
+                bat 'where docker'
+                bat 'docker --version'
+
                 echo 'Building Docker Image...'
                 bat 'docker build -t %DOCKER_REPO%:%BUILD_NUMBER% .'
             }
